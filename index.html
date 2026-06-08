@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome menu - food ordering system</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+    <div class="window-container">
+        <div class="window-header">
+            <span class="window-title">Welcome_online_food</span>
+           
+        </div>
+
+        <div class="window-content">
+            <h2><b>Welcome to your favorites Menu. </b></h2>
+
+            <form id="orderForm" action="submit.php" method="POST">
+
+            <div class="form-group inline-group">
+                <label for="foodSelect"><b>Food</b></label>
+                <select id="foodSelect" name="food_select" onchange="updateFoodInput()">
+                    <option value="" data-price="0"> <b>choose your favorites food...</b></option>
+                    <option value="wali nyama" data-price="3500">wali nyama (3,500/=)</option>
+                    <option value="ugali samaki" data-price="4000">ugali samaki (4,000/=)</option>
+                    <option value="chips kuku" data-price="5000">chips kuku (5,000/=)</option>
+                    <option value="pilau" data-price="4500">pilau (4,500/=)</option>
+                </select>
+                <input type="text" id="foodInput" name="food_name" placeholder="- wali -" required>
+            </div>
+
+            <div class="form-group inline-group">
+               <label for="positionSelect"><b>Location</b></label>
+                <select id="positionSelect" name="position" onchange="togglePositionInput()">
+                    <option value="">select where are you... </option> 
+                    <option value="inside">Inside</option>
+                    <option value="outside">Outside</option>
+                </select>
+                <input type="text" id="positionDynamicInput" name="position_detail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="addition"><b>Addition (drinks and others!! )</b></label>
+                <textarea id="addition" name="addition" rows="3" placeholder="Exampe: juice embe and so.."></textarea>
+            </div>
+
+            <div class="total-price-section">
+                <h3><b>Total price (inagharimu):</b></h3>
+                <div id="totalPriceDisplay">Tsh 0 /=</div>
+                <input type="hidden" id="totalPriceInput" name="total_price" value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="feedback"><b>Rating our services:</b></label>
+                <textarea id="feedback" name="feedback" rows="3" placeholder="anything to say just write here ..."></textarea>
+            </div>
+
+            
+
+            <button type="submit" class="submit-btn">FINISH</button>
+            </form>
+
+            <?php if(isset($_GET['status'])):?>
+            
+                <?php if($_GET['status'] == 'success'): ?>
+                <script>
+                    alert(" your order has been submited successfuly!");
+                </script>
+                    
+
+                <?php elseif ($_GET['status'] == 'failed'): ?>
+                <script>
+                    alert(" failed to submit your order!");
+                </script>
+                    
+                    <?php endif; ?>
+                    <?php endif; ?>
+                    
+        </div>
+
+        <div class="marq">
+        <marquee>
+            <b>Hellow you are Welcome!! to our food point center,
+             ready and choose your favorites food in this form the
+            after finish and will give your chosen food. thank you and Welcome again</b>
+        </marquee> 
+        </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
